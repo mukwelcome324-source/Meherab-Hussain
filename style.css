@@ -1194,3 +1194,26 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+/* AI Video Shorts */
+
+.ai-shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.short-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+}
+
+@media (max-width: 900px) {
+    .ai-shorts-grid {
+        grid-template-columns: 1fr;
+    }
+}
