@@ -1,32 +1,15 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // TYPING ANIMATION
-
     const typingText = document.getElementById("typing-text");
 
     if (typingText) {
-
-        const words = [
-            "FULL STACK DEVELOPER",
-            "WEB DEVELOPER",
-            "AI ENGINEER",
-            "DATA ANALYST"
-        ];
-
-        let wordIndex = 0;
+        const word = "Multidisciplinary AI Technologist";
         let charIndex = 0;
         let deleting = false;
 
         function typeEffect() {
-
-            const word = words[wordIndex];
-
-            if (deleting) {
-                charIndex--;
-            } else {
-                charIndex++;
-            }
-
+            charIndex += deleting ? -1 : 1;
             typingText.textContent = word.substring(0, charIndex);
 
             let speed = deleting ? 50 : 100;
@@ -34,11 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!deleting && charIndex === word.length) {
                 deleting = true;
                 speed = 1500;
-            }
-
-            if (deleting && charIndex === 0) {
+            } else if (deleting && charIndex === 0) {
                 deleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
                 speed = 400;
             }
 
@@ -48,51 +28,33 @@ document.addEventListener("DOMContentLoaded", function () {
         typeEffect();
     }
 
-
     // MOBILE MENU
-
     const menuBtn = document.getElementById("menu-btn");
     const navbar = document.getElementById("navbar");
 
     if (menuBtn && navbar) {
-
         menuBtn.addEventListener("click", function () {
-
             navbar.classList.toggle("active");
-
             const icon = menuBtn.querySelector("i");
-
             icon.classList.toggle("fa-bars");
             icon.classList.toggle("fa-xmark");
-
         });
 
         navbar.querySelectorAll("a").forEach(function (link) {
-
             link.addEventListener("click", function () {
-
                 navbar.classList.remove("active");
-
                 const icon = menuBtn.querySelector("i");
-
                 icon.classList.remove("fa-xmark");
                 icon.classList.add("fa-bars");
-
             });
-
         });
-
     }
 
-
     // CONTACT FORM
-
     const contactForm = document.getElementById("contact-form");
 
     if (contactForm) {
-
         contactForm.addEventListener("submit", function (event) {
-
             event.preventDefault();
 
             const name = document.getElementById("contact-name").value.trim();
@@ -105,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            const receiver = "your-email@example.com";
+            const receiver = "fmy562039@gmail.com";
 
             const body =
                 "Name: " + name +
@@ -118,9 +80,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 "&body=" + encodeURIComponent(body);
 
             window.location.href = mailto;
-
         });
-
     }
-
 });
