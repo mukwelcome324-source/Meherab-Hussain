@@ -33,9 +33,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const navbar = document.getElementById("navbar");
 
     if (menuBtn && navbar) {
+        const icon = menuBtn.querySelector("i");
+
         menuBtn.addEventListener("click", function () {
             navbar.classList.toggle("active");
-            const icon = menuBtn.querySelector("i");
             icon.classList.toggle("fa-bars");
             icon.classList.toggle("fa-xmark");
         });
@@ -43,7 +44,6 @@ document.addEventListener("DOMContentLoaded", function () {
         navbar.querySelectorAll("a").forEach(function (link) {
             link.addEventListener("click", function () {
                 navbar.classList.remove("active");
-                const icon = menuBtn.querySelector("i");
                 icon.classList.remove("fa-xmark");
                 icon.classList.add("fa-bars");
             });
@@ -57,29 +57,19 @@ document.addEventListener("DOMContentLoaded", function () {
         contactForm.addEventListener("submit", function (event) {
             event.preventDefault();
 
-            const name = document.getElementById("contact-name").value.trim();
-            const email = document.getElementById("contact-email").value.trim();
-            const subject = document.getElementById("contact-subject").value.trim();
-            const message = document.getElementById("contact-message").value.trim();
-
-            if (!name || !email || !subject || !message) {
-                alert("Please fill in all fields.");
-                return;
-            }
-
-            const receiver = "fmy562039@gmail.com";
+            const get = function (id) {
+                return document.getElementById(id).value.trim();
+            };
 
             const body =
-                "Name: " + name +
-                "\nEmail: " + email +
-                "\n\nMessage: " + message;
+                "Name: " + get("contact-name") +
+                "\nEmail: " + get("contact-email") +
+                "\n\nMessage: " + get("contact-message");
 
-            const mailto =
-                "mailto:" + receiver +
-                "?subject=" + encodeURIComponent(subject) +
+            window.location.href =
+                "mailto:fmy562039@gmail.com" +
+                "?subject=" + encodeURIComponent(get("contact-subject")) +
                 "&body=" + encodeURIComponent(body);
-
-            window.location.href = mailto;
         });
     }
 });
